@@ -25,8 +25,8 @@ export class LoginComponent implements OnInit {
 
   ngOnInit(): void {
     this.loginForm = this.formBuilder.group({
-      email: ['eve.holt@reqres.in', [Validators.required, Validators.email]],
-      password: ['cityslicka', Validators.required]
+      email: ['admin@example.com', [Validators.required, Validators.email]],
+      password: ['Admin@123', Validators.required]
     });
 
     // Get return url from route parameters or default to '/dashboard'

@@ -10,7 +10,9 @@ export interface RegisterRequest {
 
 export interface AuthResponse {
   token: string;
-  id?: number;
+  email: string;
+  username: string;
+  role: string;
 }
 
 export interface DecodedToken {

@@ -8,13 +8,14 @@ import { jwtDecode } from 'jwt-decode';
 
 import { StorageService } from './storage.service';
 import { LoginRequest, RegisterRequest, AuthResponse, DecodedToken } from '../models/auth.model';
+import { ApiResponse } from '../models/api-response.model';
 import { User } from '../models/user.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
-  private readonly API_URL = 'https://reqres.in/api';
+  private readonly API_URL = 'https://localhost:7271/api/Auth';
   private currentUserSubject: BehaviorSubject<User | null>;
   public currentUser$: Observable<User | null>;
 
@@ -32,44 +33,43 @@ export class AuthService {
   }
 
   // Login
-  login(credentials: LoginRequest): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(`${this.API_URL}/login`, credentials)
+  login(credentials: LoginRequest): Observable<ApiResponse<AuthResponse>> {
+    return this.http.post<ApiResponse<AuthResponse>>(`${this.API_URL}/login`, credentials)
       .pipe(
         tap(response => {
-          this.storage.saveToken(response.token);
+          if (response.success && response.data) {
+            this.storage.saveToken(response.data.token);
 
-          // Determine role based on email (simulate role-based)
-          const role = credentials.email.includes('@admin.com') ? 'admin' : 'user';
+            const user: User = {
+              id: 1, // API doesn't return ID, using 1 as default or could be extracted from token
+              email: response.data.email,
+              role: response.data.role.toLowerCase() as 'admin' | 'user'
+            };
 
-          const user: User = {
-            id: response.id || 1,
-            email: credentials.email,
-            role: role
-          };
-
-          this.storage.saveUser(user);
-          this.currentUserSubject.next(user);
+            this.storage.saveUser(user);
+            this.currentUserSubject.next(user);
+          }
         })
       );
   }
 
   // Register
-  register(credentials: RegisterRequest): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(`${this.API_URL}/register`, credentials)
+  register(credentials: RegisterRequest): Observable<ApiResponse<AuthResponse>> {
+    return this.http.post<ApiResponse<AuthResponse>>(`${this.API_URL}/register`, credentials)
       .pipe(
         tap(response => {
-          this.storage.saveToken(response.token);
+          if (response.success && response.data) {
+            this.storage.saveToken(response.data.token);
 
-          const role = credentials.email.includes('@admin.com') ? 'admin' : 'user';
+            const user: User = {
+              id: 1,
+              email: response.data.email,
+              role: response.data.role.toLowerCase() as 'admin' | 'user'
+            };
 
-          const user: User = {
-            id: response.id || 1,
-            email: credentials.email,
-            role: role
-          };
-
-          this.storage.saveUser(user);
-          this.currentUserSubject.next(user);
+            this.storage.saveUser(user);
+            this.currentUserSubject.next(user);
+          }
         })
       );
   }

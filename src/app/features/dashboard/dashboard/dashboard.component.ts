@@ -41,7 +41,9 @@ export class DashboardComponent implements OnInit {
     this.http.get<ApiResponse<ReqResUser[]>>('https://reqres.in/api/users?page=1')
       .subscribe({
         next: (response) => {
-          this.users = response.data;
+          if (response.success) {
+            this.users = response.data;
+          }
           this.loading = false;
         },
         error: (error) => {

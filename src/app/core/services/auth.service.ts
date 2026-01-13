@@ -10,13 +10,13 @@ import { StorageService } from './storage.service';
 import { LoginRequest, RegisterRequest, AuthResponse, DecodedToken } from '../models/auth.model';
 import { ApiResponse } from '../models/api-response.model';
 import { User } from '../models/user.model';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
-  // private readonly API_URL = 'https://localhost:7271/api/Auth';
-  private readonly API_URL = 'https://extracorporeal-untortiously-ellie.ngrok-free.dev/api/Auth';
+  private readonly API_URL = environment.apiUrl;
   private currentUserSubject: BehaviorSubject<User | null>;
   public currentUser$: Observable<User | null>;
 

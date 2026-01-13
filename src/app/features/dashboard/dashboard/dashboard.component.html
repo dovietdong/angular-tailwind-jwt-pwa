@@ -1,0 +1,114 @@
+<!-- src/app/features/dashboard/dashboard/dashboard.component.html -->
+<div class="min-h-screen bg-gray-50">
+  <!-- Header -->
+  <div class="bg-white shadow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <h1 class="text-2xl sm:text-3xl font-bold text-gray-900">Dashboard</h1>
+      <p class="mt-1 text-sm sm:text-base text-gray-600">
+        Welcome back, <span class="font-semibold">{{ currentUser?.email }}</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
+      <!-- Total Users Card -->
+      <div class="bg-white rounded-lg shadow p-5 sm:p-6">
+        <div class="flex items-center">
+          <div class="flex-shrink-0 bg-blue-500 rounded-md p-3">
+            <svg class="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+          </div>
+          <div class="ml-4 flex-1">
+            <p class="text-sm font-medium text-gray-600">Total Users</p>
+            <p class="text-2xl font-bold text-gray-900">{{ users.length }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Role Card -->
+      <div class="bg-white rounded-lg shadow p-5 sm:p-6">
+        <div class="flex items-center">
+          <div class="flex-shrink-0 bg-green-500 rounded-md p-3">
+            <svg class="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <div class="ml-4 flex-1">
+            <p class="text-sm font-medium text-gray-600">Your Role</p>
+            <p class="text-2xl font-bold text-gray-900 capitalize">{{ currentUser?.role }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Status Card -->
+      <div class="bg-white rounded-lg shadow p-5 sm:p-6 sm:col-span-2 lg:col-span-1">
+        <div class="flex items-center">
+          <div class="flex-shrink-0 bg-purple-500 rounded-md p-3">
+            <svg class="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <div class="ml-4 flex-1">
+            <p class="text-sm font-medium text-gray-600">Status</p>
+            <p class="text-2xl font-bold text-green-600">Active</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Users List Section -->
+    <div class="bg-white rounded-lg shadow">
+      <div class="px-4 sm:px-6 py-5 border-b border-gray-200">
+        <h2 class="text-lg sm:text-xl font-semibold text-gray-900">Users List</h2>
+        <p class="mt-1 text-sm text-gray-600">View all registered users</p>
+      </div>
+
+      <!-- Loading State -->
+      <div *ngIf="loading" class="px-4 sm:px-6 py-12 text-center">
+        <svg class="animate-spin h-8 w-8 text-blue-600 mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        <p class="mt-2 text-sm text-gray-600">Loading users...</p>
+      </div>
+
+      <!-- Error State -->
+      <div *ngIf="error" class="px-4 sm:px-6 py-8">
+        <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+          <p class="text-red-600 text-sm">{{ error }}</p>
+        </div>
+      </div>
+
+      <!-- Users Grid -->
+      <div *ngIf="!loading && !error" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 p-4 sm:p-6">
+        <div *ngFor="let user of users"
+             class="bg-gray-50 rounded-lg p-4 hover:shadow-md transition duration-200 border border-gray-200">
+          <div class="flex items-center space-x-3">
+            <img [src]="user.avatar"
+                 [alt]="user.first_name + ' ' + user.last_name"
+                 class="h-12 w-12 sm:h-14 sm:w-14 rounded-full ring-2 ring-blue-500">
+            <div class="flex-1 min-w-0">
+              <p class="text-sm sm:text-base font-semibold text-gray-900 truncate">
+                {{ user.first_name }} {{ user.last_name }}
+              </p>
+              <p class="text-xs sm:text-sm text-gray-600 truncate">{{ user.email }}</p>
+              <p class="text-xs text-gray-500 mt-1">ID: {{ user.id }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div *ngIf="!loading && !error && users.length === 0" class="px-4 sm:px-6 py-12 text-center">
+        <svg class="h-12 w-12 text-gray-400 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/>
+        </svg>
+        <p class="mt-2 text-sm text-gray-600">No users found</p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,89 @@
+<!-- src/app/shared/components/navbar/navbar.component.html -->
+<nav class="bg-white shadow-lg sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      <!-- Logo/Brand -->
+      <div class="flex-shrink-0">
+        <a routerLink="/dashboard" class="text-xl sm:text-2xl font-bold text-blue-600">
+          MyApp
+        </a>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex items-center space-x-4" *ngIf="currentUser$ | async as user">
+        <a routerLink="/dashboard" routerLinkActive="text-blue-600"
+           class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition">
+          Dashboard
+        </a>
+
+        <a *ngIf="user.role === 'admin'"
+           routerLink="/dashboard/admin"
+           routerLinkActive="text-blue-600"
+           class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition">
+          Admin Panel
+        </a>
+
+        <!-- User Menu -->
+        <div class="flex items-center space-x-3 ml-4 pl-4 border-l border-gray-200">
+          <div class="text-right">
+            <p class="text-sm font-semibold text-gray-700">{{ user.email }}</p>
+            <p class="text-xs text-gray-500 capitalize">{{ user.role }}</p>
+          </div>
+          <button
+            (click)="logout()"
+            class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition">
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <div class="md:hidden" *ngIf="currentUser$ | async">
+        <button
+          (click)="toggleMenu()"
+          class="text-gray-700 hover:text-blue-600 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path *ngIf="!isMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            <path *ngIf="isMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div *ngIf="isMenuOpen" class="md:hidden border-t border-gray-200 bg-white">
+    <ng-container *ngIf="currentUser$ | async as user">
+      <div class="px-4 py-3 space-y-1">
+        <!-- User Info -->
+        <div class="pb-3 mb-3 border-b border-gray-200">
+          <p class="text-sm font-semibold text-gray-700">{{ user.email }}</p>
+          <p class="text-xs text-gray-500 capitalize mt-1">Role: {{ user.role }}</p>
+        </div>
+
+        <!-- Navigation Links -->
+        <a routerLink="/dashboard"
+           (click)="toggleMenu()"
+           routerLinkActive="bg-blue-50 text-blue-600"
+           class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition">
+          Dashboard
+        </a>
+
+        <a *ngIf="user.role === 'admin'"
+           routerLink="/dashboard/admin"
+           (click)="toggleMenu()"
+           routerLinkActive="bg-blue-50 text-blue-600"
+           class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition">
+          Admin Panel
+        </a>
+
+        <!-- Logout Button -->
+        <button
+          (click)="logout()"
+          class="w-full text-left px-3 py-2 rounded-md text-base font-medium text-red-600 hover:bg-red-50 transition mt-2">
+          Logout
+        </button>
+      </div>
+    </ng-container>
+  </div>
+</nav>

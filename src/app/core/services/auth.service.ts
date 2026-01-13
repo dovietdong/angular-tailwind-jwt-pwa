@@ -15,7 +15,8 @@ import { User } from '../models/user.model';
   providedIn: 'root'
 })
 export class AuthService {
-  private readonly API_URL = 'https://localhost:7271/api/Auth';
+  // private readonly API_URL = 'https://localhost:7271/api/Auth';
+  private readonly API_URL = 'https://extracorporeal-untortiously-ellie.ngrok-free.dev/api/Auth';
   private currentUserSubject: BehaviorSubject<User | null>;
   public currentUser$: Observable<User | null>;
 

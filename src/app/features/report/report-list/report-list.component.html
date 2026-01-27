@@ -1,0 +1,146 @@
+<!-- Top App Bar -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-4 pt-4 pb-2">
+  <div class="flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12 border-2 border-white dark:border-slate-800 shadow-sm" data-alt="User profile avatar portrait" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBXO3HlSKkMw-T34CWrPYrWvmjxQbclIkk9d_TilFUOk0G6YEhKXs179zh5d9ZyWsEb-yYd6bq7RsZlxtvTw3HeQtwafGrldId1W4ZrhYs0d3aourhc7fZ3-DsJsPtY7z-Zs23rJXF_8kGLdZPChrOjqNGGlrd2pLRkg_37EBTdFLOabjmiRz3LOtVET1n_VjzfNWBoxyUf0pAYanhc5--JxZxIZrRUwj_DCIqb8wAO7b_fMXBGT6Xk0tpY3Ag3xSH8zKOda-_s7o4");'>
+      </div>
+      <div>
+        <h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight">Chào buổi sáng, User</h2>
+        <p class="text-slate-500 text-xs font-medium uppercase tracking-wider">Hôm nay là Thứ Hai</p>
+      </div>
+    </div>
+    <div class="flex gap-2">
+      <button class="flex items-center justify-center rounded-full size-10 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 shadow-sm border border-slate-100 dark:border-slate-700 transition-all active:scale-95">
+        <span class="material-symbols-outlined text-[24px]">search</span>
+      </button>
+      <button class="relative flex items-center justify-center rounded-full size-10 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 shadow-sm border border-slate-100 dark:border-slate-700 transition-all active:scale-95">
+        <span class="material-symbols-outlined text-[24px]">notifications</span>
+        <span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full ring-2 ring-white dark:ring-slate-800"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main class="p-4 space-y-4 pb-32">
+  <!-- Primary Hero Card -->
+  <div class="relative overflow-hidden bg-primary rounded-2xl p-6 text-white shadow-xl shadow-blue-500/20 transition-all duration-300 active:scale-[0.98]">
+    <div class="relative z-10 flex flex-col justify-between h-32">
+      <div class="flex justify-between items-start">
+        <div>
+          <p class="text-blue-100 text-sm font-medium opacity-90">Tổng số dự án</p>
+          <p class="text-4xl font-bold mt-1">24</p>
+        </div>
+        <div class="bg-white/20 p-2 rounded-xl backdrop-blur-md">
+          <span class="material-symbols-outlined text-[32px]">folder_open</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-sm text-blue-100 font-medium">
+        <span class="material-symbols-outlined text-[18px]">trending_up</span>
+        <span>+3 dự án mới tuần này</span>
+      </div>
+    </div>
+    <!-- Decorative background elements -->
+    <div class="absolute -right-8 -bottom-8 size-40 bg-white/10 rounded-full blur-3xl"></div>
+    <div class="absolute -left-10 -top-10 size-32 bg-blue-400/20 rounded-full blur-2xl"></div>
+  </div>
+  <!-- Secondary Stats Grid -->
+  <div class="grid grid-cols-2 gap-4">
+    <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 transition-all duration-300 active:scale-[0.98]">
+      <div class="size-10 rounded-full bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 flex items-center justify-center mb-4">
+        <span class="material-symbols-outlined text-[20px]">task_alt</span>
+      </div>
+      <p class="text-slate-900 dark:text-white text-2xl font-bold leading-tight">12</p>
+      <p class="text-slate-500 dark:text-slate-400 text-sm font-medium mt-1">Nhiệm vụ xong</p>
+    </div>
+    <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 transition-all duration-300 active:scale-[0.98]">
+      <div class="size-10 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-600 flex items-center justify-center mb-4">
+        <span class="material-symbols-outlined text-[20px]">schedule</span>
+      </div>
+      <p class="text-slate-900 dark:text-white text-2xl font-bold leading-tight">32h</p>
+      <p class="text-slate-500 dark:text-slate-400 text-sm font-medium mt-1">Làm việc</p>
+    </div>
+  </div>
+  <!-- Section Header -->
+  <div class="flex items-center justify-between pt-4">
+    <h3 class="text-slate-900 dark:text-white text-lg font-bold">Hoạt động gần đây</h3>
+    <button class="text-primary text-sm font-semibold transition-all active:opacity-60">Xem tất cả</button>
+  </div>
+  <!-- Recent Activity List -->
+  <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm border border-slate-100 dark:border-slate-700">
+    <!-- List Item 1 -->
+    <div class="flex items-center gap-4 px-4 py-4 border-b border-slate-50 dark:border-slate-700/50 active:bg-slate-50 dark:active:bg-slate-700 transition-colors">
+      <div class="flex items-center justify-center rounded-xl bg-blue-50 dark:bg-blue-900/20 text-blue-600 shrink-0 size-12">
+        <span class="material-symbols-outlined">edit_document</span>
+      </div>
+      <div class="flex-1 min-w-0">
+        <p class="text-slate-900 dark:text-slate-100 text-sm font-semibold truncate">Cập nhật dự án X</p>
+        <p class="text-slate-500 dark:text-slate-400 text-xs mt-0.5">Vừa xong • Thiết kế UI</p>
+      </div>
+      <div class="shrink-0">
+        <span class="material-symbols-outlined text-slate-400 text-[20px]">chevron_right</span>
+      </div>
+    </div>
+    <!-- List Item 2 -->
+    <div class="flex items-center gap-4 px-4 py-4 border-b border-slate-50 dark:border-slate-700/50 active:bg-slate-50 dark:active:bg-slate-700 transition-colors">
+      <div class="flex items-center justify-center rounded-xl bg-purple-50 dark:bg-purple-900/20 text-purple-600 shrink-0 size-12">
+        <span class="material-symbols-outlined">check_circle</span>
+      </div>
+      <div class="flex-1 min-w-0">
+        <p class="text-slate-900 dark:text-slate-100 text-sm font-semibold truncate">Hoàn thành thiết kế UI</p>
+        <p class="text-slate-500 dark:text-slate-400 text-xs mt-0.5">2 giờ trước • Mobile App</p>
+      </div>
+      <div class="shrink-0">
+        <span class="material-symbols-outlined text-slate-400 text-[20px]">chevron_right</span>
+      </div>
+    </div>
+    <!-- List Item 3 -->
+    <div class="flex items-center gap-4 px-4 py-4 active:bg-slate-50 dark:active:bg-slate-700 transition-colors">
+      <div class="flex items-center justify-center rounded-xl bg-amber-50 dark:bg-amber-900/20 text-amber-600 shrink-0 size-12">
+        <span class="material-symbols-outlined">groups</span>
+      </div>
+      <div class="flex-1 min-w-0">
+        <p class="text-slate-900 dark:text-slate-100 text-sm font-semibold truncate">Họp nhóm lúc 2 PM</p>
+        <p class="text-slate-500 dark:text-slate-400 text-xs mt-0.5">5 giờ trước • Google Meet</p>
+      </div>
+      <div class="shrink-0">
+        <span class="material-symbols-outlined text-slate-400 text-[20px]">chevron_right</span>
+      </div>
+    </div>
+  </div>
+  <!-- Banner Card (Bonus) -->
+  <div class="bg-slate-900 dark:bg-slate-800 rounded-2xl p-6 flex items-center justify-between text-white mt-6 overflow-hidden relative">
+    <div class="relative z-10">
+      <h4 class="font-bold text-lg">Nâng cấp Pro</h4>
+      <p class="text-slate-400 text-xs mt-1 max-w-[180px]">Mở khóa tính năng quản lý không giới hạn.</p>
+      <button class="mt-4 bg-primary px-4 py-2 rounded-full text-xs font-bold transition-all active:scale-95 duration-300">Nâng cấp ngay</button>
+    </div>
+    <div class="absolute right-0 bottom-0 opacity-20">
+      <span class="material-symbols-outlined text-[120px] translate-y-4 translate-x-4">rocket_launch</span>
+    </div>
+  </div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800 ios-safe-bottom z-[60]">
+  <div class="flex items-center justify-around h-16 max-w-md mx-auto px-6">
+    <button class="flex flex-col items-center gap-1 text-primary">
+      <span class="material-symbols-outlined fill-[1]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+      <span class="text-[10px] font-bold">Tổng quan</span>
+    </button>
+    <button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 transition-colors active:text-primary">
+      <span class="material-symbols-outlined">folder</span>
+      <span class="text-[10px] font-medium">Dự án</span>
+    </button>
+    <div class="relative -top-6">
+      <button class="bg-primary size-14 rounded-full shadow-lg shadow-blue-500/40 flex items-center justify-center text-white transition-all active:scale-90 active:rotate-45 duration-300">
+        <span class="material-symbols-outlined text-[28px]">add</span>
+      </button>
+    </div>
+    <button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 transition-colors active:text-primary">
+      <span class="material-symbols-outlined">calendar_today</span>
+      <span class="text-[10px] font-medium">Lịch</span>
+    </button>
+    <button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 transition-colors active:text-primary">
+      <span class="material-symbols-outlined">settings</span>
+      <span class="text-[10px] font-medium">Cài đặt</span>
+    </button>
+  </div>
+</nav>

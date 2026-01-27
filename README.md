@@ -165,4 +165,56 @@ link backend (sử dụng ngrok): https://extracorporeal-untortiously-ellie.ngro
 role admin: admin@example.com / Admin@123
 role user: user@example.com / User@123
 
+### các lệnh gen code angular
+```
+// tạo component report trong thư mục feature theo thứ tự lần lượt:
+ng g m features/report                                   // tạo file .module.ts
+ng g c features/report/report-list --skip-tests          // tạo component report-list
+ng g c features/report/report-create-edit --skip-tests   // tạo componnent report-create-edit
+ng g s features/report/report --skip-tests               // tạo file service
+ng g i features/report/report                            // tạo file model cho component
 
+// cấu trúc thư mục sau khi tạo
+report/
+├─ report-list/
+│   └─ report-list.component.ts
+├─ report-create-edit/
+│   └─ report-create-edit.component.ts
+│─ report.service.ts
+│─ report.ts
+└─ report.module.ts
+
+// các tham số
+--skip-tests : không tạo file .spec.ts
+--standalone=false : tạo component basic không stan alone (angular version < 13)
+```
+
+### cách cài thành phần cho tailwindcss
+```
+npm install -D @tailwindcss/forms @tailwindcss/container-queries
+-D : chỉ cần cài trên dev, lưu tại devDependencies trong file package.json
+```
+
+### prompt cho stitch
+```
+Bộ Quy Tắc Thiết Kế Dự Án chung:
+
+Framework & Cấu trúc:
+- Sử dụng Angular (phiên bản mới nhất, ưu tiên Standalone Component).
+- Tách biệt rõ ràng phần HTML và Logic trong file .ts.
+
+Styling (Tailwind CSS):
+- Sử dụng 100% Tailwind CSS utility classes để styling, không viết CSS thuần.
+- Sử dụng đơn vị spacing hệ thống của Tailwind (ví dụ: p-4, m-2, gap-4).
+
+Hệ thống Thiết kế (Design System):
+- Phong cách: Hiện đại, sạch sẽ, tối giản (Minimalism).
+- Bo góc (Border Radius): Luôn sử dụng rounded-xl hoặc rounded-2xl cho các card.
+- Đổ bóng (Shadow): Sử dụng shadow-sm hoặc shadow-md cho các thành phần nổi.
+- Màu sắc chủ đạo: Blue-600 cho Primary Action, Gray-900 cho tiêu đề, Gray-500 cho văn bản phụ.
+- Font chữ: Font không chân (Sans-serif), phân cấp rõ ràng (Bold cho tiêu đề, Medium cho label).
+
+Tính năng bổ sung:
+- Mọi component phải có tính Responsive (tự động thích ứng trên Mobile).
+- Thêm các hiệu ứng hover:, transition-all, và duration-300 cho các nút bấm để tăng trải nghiệm người dùng.
+```

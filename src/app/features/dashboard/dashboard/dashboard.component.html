@@ -89,11 +89,11 @@
              class="bg-gray-50 rounded-lg p-4 hover:shadow-md transition duration-200 border border-gray-200">
           <div class="flex items-center space-x-3">
             <img [src]="user.avatar"
-                 [alt]="user.first_name + ' ' + user.last_name"
+                 [alt]="user.username"
                  class="h-12 w-12 sm:h-14 sm:w-14 rounded-full ring-2 ring-blue-500">
             <div class="flex-1 min-w-0">
               <p class="text-sm sm:text-base font-semibold text-gray-900 truncate">
-                {{ user.first_name }} {{ user.last_name }}
+                {{ user.username }}
               </p>
               <p class="text-xs sm:text-sm text-gray-600 truncate">{{ user.email }}</p>
               <p class="text-xs text-gray-500 mt-1">ID: {{ user.id }}</p>

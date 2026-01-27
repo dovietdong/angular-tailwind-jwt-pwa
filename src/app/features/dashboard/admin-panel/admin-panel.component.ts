@@ -2,6 +2,7 @@
 import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { AuthService } from '@app/core/services/auth.service';
+import {environment} from "../../../../environments/environment";
 
 interface ReqResUser {
   id: number;
@@ -17,6 +18,7 @@ interface ReqResUser {
   styleUrls: ['./admin-panel.component.css']
 })
 export class AdminPanelComponent implements OnInit {
+  private readonly API_URL = environment.apiUrl;
   users: ReqResUser[] = [];
   loading = false;
   currentPage = 1;
@@ -34,7 +36,7 @@ export class AdminPanelComponent implements OnInit {
   loadUsers(page: number): void {
     this.loading = true;
 
-    this.http.get<any>(`https://reqres.in/api/users?page=${page}`)
+    this.http.get<any>(this.API_URL + `/api/Users?page=${page}`)
       .subscribe({
         next: (response) => {
           this.users = response.data;

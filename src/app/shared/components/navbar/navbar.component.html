@@ -16,6 +16,12 @@
           Dashboard
         </a>
 
+        <a routerLink="/report"
+           routerLinkActive="text-blue-600"
+           class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition">
+          Báo cáo tiến độ
+        </a>
+
         <a *ngIf="user.role === 'admin'"
            routerLink="/dashboard/admin"
            routerLinkActive="text-blue-600"
@@ -69,6 +75,12 @@
           Dashboard
         </a>
 
+        <a routerLink="/report"
+           (click)="toggleMenu()"
+           routerLinkActive="bg-blue-50 text-blue-600"
+           class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition">
+          Dashboard
+        </a>
         <a *ngIf="user.role === 'admin'"
            routerLink="/dashboard/admin"
            (click)="toggleMenu()"
